@@ -33,7 +33,8 @@ export function PlayerControls({ size = 'md', fullscreenTarget }) {
           aria-valuenow={Math.round(current)}
           aria-valuetext={`${formatTime(current)} of ${formatTime(duration)}`}
         >
-          <div className="progress__fill" style={{ width: `${percent}%` }} />
+          {/* scaleX, not width: moves on the GPU, no page layout every frame */}
+          <div className="progress__fill" style={{ transform: `scaleX(${percent / 100})` }} />
         </div>
         <span className="progress__time">{formatTime(duration)}</span>
       </div>

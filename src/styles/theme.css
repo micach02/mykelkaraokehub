@@ -40,6 +40,18 @@ body::after {
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
 }
 
+/* A video is on screen: hold the background still. While it moves, every
+   glass (blurred) panel has to be re-blurred each frame, which steals the GPU
+   from the video on TVs. Karaoke Mode is black: no background at all. */
+html[data-video] body::before {
+  animation-play-state: paused;
+}
+
+html[data-karaoke] body::before,
+html[data-karaoke] body::after {
+  display: none;
+}
+
 @keyframes aurora {
   0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
   50% { transform: translate3d(3%, 2%, 0) rotate(6deg) scale(1.05); }
@@ -733,7 +745,13 @@ button.home-qr:hover {
 
 .karaoke-mode {
   background: linear-gradient(to top, rgba(5, 5, 11, 0.98), rgba(14, 12, 28, 0.94));
-  backdrop-filter: blur(16px);
+}
+
+/* Karaoke Mode is the TV screen: no blur effects at all (a TV's GPU needs
+   its time for the video), and the video's frame isn't glass either. */
+.app--karaoke *,
+.player-stage {
+  backdrop-filter: none !important;
 }
 
 .room-qr-card {
@@ -743,9 +761,9 @@ button.home-qr:hover {
 }
 
 /* ---------- Toasts ---------- */
+/* Toasts float over the video: solid, no blur (cheap on TVs). */
 .toast {
-  background: rgba(20, 18, 38, 0.92);
-  backdrop-filter: blur(16px);
+  background: rgba(20, 18, 38, 0.97);
   border-left-color: var(--cyan);
 }
 

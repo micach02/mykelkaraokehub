@@ -78,6 +78,18 @@ export function MainLayout() {
     })
   }, [isKaraokeMode, navigate, openPicker])
 
+  // A video on screen: the page background holds still; Karaoke Mode drops it
+  // (see theme.css). Keeps the GPU for the video on TVs.
+  useEffect(() => {
+    const root = document.documentElement
+    root.toggleAttribute('data-video', Boolean(currentSong))
+    root.toggleAttribute('data-karaoke', isKaraokeMode)
+    return () => {
+      root.removeAttribute('data-video')
+      root.removeAttribute('data-karaoke')
+    }
+  }, [currentSong, isKaraokeMode])
+
   // TV remote D-pad: arrows move between controls in Karaoke Mode.
   useSpatialNavigation(isKaraokeMode)
 

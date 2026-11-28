@@ -260,7 +260,8 @@ export function RoomHostProvider({ children }) {
     () => ({ ...buildSnapshot(karaoke, library, recent), results, settings, leaderboard, micWanted: Boolean(scoring?.autoScore) }),
     [karaoke, library, recent, results, settings, leaderboard, scoring?.autoScore],
   )
-  const snapshotKey = JSON.stringify(snapshot)
+  // Serialized only when it changes (not on every render: it can be big).
+  const snapshotKey = useMemo(() => JSON.stringify(snapshot), [snapshot])
 
   // Re-send now and then while a song plays (time left changes by itself).
   const [refreshTick, setRefreshTick] = useState(0)
