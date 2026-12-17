@@ -36,8 +36,9 @@ export function createYouTubeAdapter(container, handlers) {
         player = new YT.Player(mount, {
           width: '100%',
           height: '100%',
-          // YouTube's privacy-enhanced mode: the same videos, less tracking.
-          host: 'https://www.youtube-nocookie.com',
+          // Not youtube-nocookie.com: that's another site, so the player can't
+          // see the viewer's YouTube sign-in and Premium members get ads.
+          host: 'https://www.youtube.com',
           // The app's controls drive playback (YouTube's own bar and keyboard
           // shortcuts are off; see VideoLock.jsx for the optional tap lock).
           playerVars: {
