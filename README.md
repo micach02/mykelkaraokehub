@@ -370,7 +370,7 @@ src/
 - **Rooms live in the server's memory.** Restarting `npm run dev` ends them, and the TV starts a new room automatically.
 - **Anyone on the Wi-Fi who has the room code can add songs.** That suits a home party; venues would want host controls (Phase 3).
 - **Autoplay:** after a refresh, the TV may wait for a tap on **▶ Play**, because browsers block autoplay with sound until you interact with the page. Phone-added songs then play automatically.
-- **YouTube ads** can play before songs; the app can't skip them. For a **YouTube Premium** account to count, sign in at youtube.com in the *same browser* that shows the karaoke (the TV's YouTube app is separate), and allow third-party cookies for the karaoke site.
+- **YouTube ads** can play before songs; the app can't skip them. For a **YouTube Premium** account to count, sign in at youtube.com in the *same browser* that shows the karaoke (the TV's YouTube app is separate), and allow third-party cookies for the karaoke site. **⚙️ Settings → Ads and YouTube Premium** (or **🚫 Ads?** under the player) checks this browser and says what to change.
 - **Personal use.** Public performance (karaoke bars) needs proper music licensing.
 
 ### Karaoke Score limitations
