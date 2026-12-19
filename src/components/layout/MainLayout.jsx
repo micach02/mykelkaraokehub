@@ -9,6 +9,7 @@ import { PlayerStage } from '../karaoke/PlayerStage'
 import { Queue } from '../karaoke/Queue'
 import { SongPicker } from '../songs/SongPicker'
 import { RoomPanel } from '../room/RoomPanel'
+import { SettingsPanel } from '../settings/SettingsPanel'
 import { ScoringFlow } from '../scoring/ScoringFlow'
 import { Modal } from '../common/Modal'
 import { Loading } from '../common/Loading'
@@ -28,6 +29,7 @@ export function MainLayout() {
   const location = useLocation()
   const navigate = useNavigate()
   const isKaraokeMode = location.pathname === '/karaoke'
+  const isQueuePage = location.pathname === '/queue'
   const rootRef = useRef(null)
   const topRef = useRef(null)
   const [queueOpen, setQueueOpen] = useState(false)
@@ -119,9 +121,10 @@ export function MainLayout() {
       {!isKaraokeMode && <Header />}
       <ServerWaking />
 
-      <div ref={topRef} className="app__top">
+      <div ref={topRef} className={cx('app__top', isQueuePage && 'app__top--solo')}>
         <PlayerStage isKaraokeMode={isKaraokeMode} onBrowse={browse} />
-        {!isKaraokeMode && <Sidebar onBrowse={browse} />}
+        {/* The Queue page is the queue: no second copy beside the player. */}
+        {!isKaraokeMode && !isQueuePage && <Sidebar onBrowse={browse} />}
       </div>
 
       <main id="main" className="app__main" tabIndex={-1}>
@@ -140,6 +143,7 @@ export function MainLayout() {
         <SongPicker key={picker.key} initialQuery={picker.query} />
       </Modal>
       <RoomPanel />
+      <SettingsPanel />
       <ScoringFlow />
     </div>
   )

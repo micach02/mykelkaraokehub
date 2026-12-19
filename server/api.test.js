@@ -69,6 +69,16 @@ describe('karaoke API', () => {
     expect(body.lanOrigins[0]).toMatch(/^http:\/\/192\.168\.1\.50:\d+$/)
   })
 
+  it('serves the YouTube Premium check page (embedded by the web app)', async () => {
+    const res = await fetch(`${base}/api/embed-check`)
+    expect(res.status).toBe(200)
+    expect(res.headers.get('content-type')).toMatch(/^text\/html/)
+    expect(res.headers.get('cache-control')).toBe('no-store')
+    const page = await res.text()
+    expect(page).toContain('document.hasStorageAccess')
+    expect(page).toContain("type: 'mkh-embed-check'")
+  })
+
   it('searches YouTube and serves cache-only lookups', async () => {
     expect((await getJson('/api/youtube/search?q=harana&cacheOnly=1')).body.results).toBeNull()
     const { body } = await getJson('/api/youtube/search?q=Harana')

@@ -40,7 +40,8 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 64vh;
+  /* Short enough on a TV that the search box below shows without scrolling. */
+  max-height: max(42vh, min(64vh, calc(100vh - 400px)));
   background: #000;
   overflow: hidden;
 }
@@ -1537,4 +1538,129 @@
   .singer-splash {
     animation: none;
   }
+}
+
+/* "🚫 Ads?" beside Auto-score / Lock video: opens the YouTube Premium help. */
+.player-controls__ads {
+  padding: 6px 12px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.player-controls__ads:hover,
+.player-controls__ads:focus-visible {
+  border-style: solid;
+  color: var(--text);
+}
+
+.player-controls--xl .player-controls__ads {
+  padding: 10px 18px;
+  font-size: 1.05rem;
+}
+
+/* ---------- ⚙️ Settings ---------- */
+.modal--settings {
+  max-width: min(640px, calc(100vw - 32px));
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.settings__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-margin-top: 8px;
+}
+
+.settings__heading {
+  margin-bottom: 2px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.settings__text,
+.settings__note {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.settings__note {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.settings__steps {
+  margin: 4px 0;
+}
+
+.settings__steps code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: 0.9em;
+}
+
+.settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.room-setting--disabled {
+  opacity: 0.6;
+}
+
+/* Result of the YouTube Premium check */
+.premium-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.04);
+  font-weight: 700;
+}
+
+.premium-check--allowed {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.premium-check--blocked {
+  border-color: rgba(251, 191, 36, 0.5);
+  background: rgba(251, 191, 36, 0.1);
+}
+
+.premium-check__text {
+  flex: 1 1 16rem;
+}
+
+.premium-check__again {
+  margin-left: auto;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
 }

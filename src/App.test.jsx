@@ -271,6 +271,30 @@ describe('myKelKaraokeHub (TV)', () => {
     expect(await screen.findByText(/YouTube search isn't set up yet/)).toBeTruthy()
   })
 
+  it('⚙️ Settings has everything in one place; "🚫 Ads?" explains YouTube Premium', async () => {
+    renderApp()
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }))
+    const settings = within(await screen.findByRole('dialog', { name: '⚙️ Settings' }))
+    expect(settings.getByRole('switch', { name: /Auto-score/ })).toBeTruthy()
+    expect(settings.getByRole('switch', { name: /Phones can pause or skip any song/ })).toBeTruthy()
+    const lock = settings.getByRole('switch', { name: /Lock video/ })
+    expect(lock.getAttribute('aria-checked')).toBe('false')
+    fireEvent.click(lock)
+    expect(lock.getAttribute('aria-checked')).toBe('true')
+    fireEvent.click(settings.getByRole('button', { name: 'Done' }))
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: '⚙️ Settings' })).toBeNull())
+
+    // A YouTube song is on: "🚫 Ads?" sits with the player's options.
+    const results = await searchYouTube('Kathang Isip')
+    fireEvent.click(results.getByRole('button', { name: 'Play Kathang Isip by Ben&Ben now' }))
+    fireEvent.click((await screen.findAllByRole('button', { name: '🚫 Ads?' }))[0])
+    const help = within(await screen.findByRole('region', { name: '🚫 Ads and YouTube Premium' }))
+    expect(help.getByText(/Sign in at youtube.com in this same browser/)).toBeTruthy()
+    expect(help.getByRole('link', { name: /Open youtube.com/ }).getAttribute('href')).toBe('https://www.youtube.com/')
+    // At home (app and server on one address) the browser can't be checked.
+    expect(help.getByRole('status').textContent).toMatch(/couldn’t be checked/)
+  })
+
   it('Karaoke Mode: large controls and adding songs from the picker', async () => {
     renderApp('/karaoke')
     expect(await screen.findByRole('button', { name: 'Add Songs' })).toBeTruthy()

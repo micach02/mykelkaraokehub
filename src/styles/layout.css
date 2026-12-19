@@ -336,3 +336,38 @@
   width: 22px;
   height: 22px;
 }
+
+/* Queue page: the page is the queue, so no queue panel beside the player. */
+.app__top--solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Phones: 📲 Install lives in ⚙️ Settings, so the header stays one line. */
+@media (max-width: 560px) {
+  .header__actions .header__install {
+    display: none;
+  }
+}
+
+/* Small phones: logo + 📱 ⚙️ 🎤 still fit on one line. */
+@media (max-width: 420px) {
+  .header {
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand__name {
+    font-size: 1.05rem;
+  }
+
+  .header__actions {
+    gap: 4px;
+  }
+
+  .header__actions .btn {
+    width: 2.4rem;
+  }
+}

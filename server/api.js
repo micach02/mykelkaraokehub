@@ -2,6 +2,7 @@
 // (req, res, next). Used by the Vite dev/preview servers via vitePlugin.js.
 //
 //   GET  /api/status                          server + YouTube status, LAN addresses
+//   GET  /api/embed-check                     tiny page for the YouTube Premium check (iframe)
 //   GET  /api/youtube/search?q=&mode=live|full|cache   karaoke search (see youtubeSearch.js)
 //   GET  /api/youtube/recent                  recent searches (free to repeat)
 //   POST /api/rooms                           create a room (TV) → { code, hostToken }
@@ -16,6 +17,19 @@ import { getLanOrigins, portFromHostHeader } from './network.js'
 
 const ROOM_ROUTE = /^\/api\/rooms\/([^/]+)(?:\/(events|state|commands|mic))?$/
 
+// hasStorageAccess(): can this embedded page use its unpartitioned cookies?
+// (Where it's missing, a cookie write/read stands in.)
+const EMBED_CHECK_PAGE = `<!doctype html><meta charset="utf-8"><title>check</title><script>
+(async () => {
+  let ok = null
+  try { if (document.hasStorageAccess) ok = await document.hasStorageAccess() } catch (e) { ok = null }
+  if (ok === null) {
+    try { document.cookie = 'mkh_check=1; Max-Age=60; SameSite=None; Secure'; ok = document.cookie.includes('mkh_check=1') } catch (e) { ok = false }
+  }
+  parent.postMessage({ type: 'mkh-embed-check', ok: ok === true }, '*')
+})()
+</script>`
+
 export function createKaraokeApi({ youtube, rooms, getLanOriginsFn = getLanOrigins }) {
   async function handle(req, res) {
     const url = new URL(req.url, 'http://localhost')
@@ -25,6 +39,16 @@ export function createKaraokeApi({ youtube, rooms, getLanOriginsFn = getLanOrigi
     if (pathname === '/api/status' && method === 'GET') {
       const port = portFromHostHeader(req.headers.host)
       return sendJson(res, 200, { ok: true, youtube: youtube.status(), lanOrigins: getLanOriginsFn(port) })
+    }
+
+    // YouTube Premium check: loaded in a hidden iframe by the web app (another
+    // site), it reports whether this browser lets embedded sites use their
+    // normal cookies, which is what YouTube's player needs to see a Premium
+    // sign-in. Its only message goes back to the page that embeds it.
+    if (pathname === '/api/embed-check' && method === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
+      res.end(EMBED_CHECK_PAGE)
+      return undefined
     }
 
     if (pathname === '/api/youtube/search' && method === 'GET') {

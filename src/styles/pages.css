@@ -185,6 +185,31 @@
   padding: 14px 16px;
 }
 
+/* Phones: Home's Browse is one sideways row instead of two screens of tiles. */
+@media (max-width: 560px) {
+  .category-grid--compact {
+    display: flex;
+    gap: 10px;
+    margin: 0 calc(var(--gutter) * -1);
+    padding: 2px var(--gutter) 8px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter); /* snap keeps the side margin */
+    scrollbar-width: none;
+  }
+
+  .category-grid--compact > li {
+    flex: none;
+    width: 8.5rem;
+    scroll-snap-align: start;
+  }
+
+  .category-grid--compact .category-tile {
+    height: 100%;
+    padding: 12px 14px;
+  }
+}
+
 .category-tile {
   display: flex;
   flex-direction: column;

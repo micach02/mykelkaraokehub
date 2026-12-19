@@ -5,6 +5,7 @@ import { SearchBar } from '../songs/SearchBar'
 import { Button } from '../common/Button'
 import { RoomButton } from '../room/RoomButton'
 import { useInstallPrompt } from '../../hooks/useInstallPrompt'
+import { openSettings } from '../../services/settingsPanel'
 import { useSearchQuery } from '../../hooks/useSearchQuery'
 import { useKaraokeState } from '../../context/KaraokeContext'
 import { enterFullscreen } from '../../utils/fullscreen'
@@ -62,11 +63,13 @@ export function Header() {
 
       <div className="header__actions">
         {canInstall && (
-          <Button variant="ghost" size="sm" icon="📲" onClick={install} aria-label="Install myKel Karaoke as an app">
+          // Phones: in ⚙️ Settings instead, so the header stays one line.
+          <Button variant="ghost" size="sm" icon="📲" onClick={install} aria-label="Install myKel Karaoke as an app" className="header__install">
             Install app
           </Button>
         )}
         <RoomButton size="sm" />
+        <Button variant="ghost" size="sm" iconOnly icon="⚙️" onClick={() => openSettings()} aria-label="Settings" title="Settings" />
         <Button variant="primary" size="sm" icon="🎤" onClick={openKaraokeMode}>Karaoke Mode</Button>
       </div>
     </header>

@@ -3,6 +3,7 @@ import { usePlaybackProgress } from '../../hooks/useKaraokePlayer'
 import { Button } from '../common/Button'
 import { AutoScoreToggle } from '../scoring/AutoScoreToggle'
 import { VideoLockToggle } from './VideoLock'
+import { openSettings } from '../../services/settingsPanel'
 import { formatTime } from '../../utils/time'
 import { isFullscreenSupported } from '../../utils/fullscreen'
 import { cx } from '../../utils/classNames'
@@ -106,6 +107,12 @@ export function PlayerControls({ size = 'md', fullscreenTarget }) {
           <div className="player-controls__group player-controls__options">
             <AutoScoreToggle size={size} />
             {currentSong.source !== 'practice' && <VideoLockToggle size={size} />}
+            {/* YouTube ads: what the app can't do, and how Premium can. */}
+            {currentSong.source !== 'practice' && (
+              <button type="button" className="player-controls__ads" onClick={() => openSettings('premium')}>
+                🚫 Ads?
+              </button>
+            )}
           </div>
         )}
       </div>

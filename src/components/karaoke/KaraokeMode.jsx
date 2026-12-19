@@ -5,6 +5,7 @@ import { Button, ButtonLink } from '../common/Button'
 import { RequesterBadge } from '../common/RequesterBadge'
 import { RoomQrCard } from '../room/RoomQrCard'
 import { exitFullscreen } from '../../utils/fullscreen'
+import { openSettings } from '../../services/settingsPanel'
 import { cx } from '../../utils/classNames'
 
 const UP_NEXT_SHOWN = 3
@@ -62,6 +63,7 @@ export function KaraokeMode({ onOpenQueue, onOpenPicker, fullscreenTarget }) {
         <Button size="lg" icon="📋" onClick={onOpenQueue} aria-label={`Open queue, ${queue.length} songs waiting`}>
           Queue <span className="count-badge">{queue.length}</span>
         </Button>
+        <Button variant="ghost" size="lg" iconOnly icon="⚙️" onClick={() => openSettings()} aria-label="Settings" title="Settings" />
         <ButtonLink to="/" variant="ghost" size="lg" icon="✕" onClick={() => exitFullscreen()}>Exit</ButtonLink>
       </div>
       <p className="karaoke-mode__shortcuts" aria-hidden="true">

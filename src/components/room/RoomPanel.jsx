@@ -2,6 +2,7 @@ import { useRoom } from '../../context/RoomContext'
 import { useToast } from '../../context/ToastContext'
 import { Modal } from '../common/Modal'
 import { Button } from '../common/Button'
+import { SettingRow } from '../common/SettingRow'
 import { QrCode } from './QrCode'
 import { useRoomSettings } from '../../services/roomSettings'
 import { IS_HOSTED_SERVER } from '../../services/apiClient'
@@ -20,28 +21,6 @@ const STATUS_TEXT = {
 function isLocalPage() {
   const { hostname } = window.location
   return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]'
-}
-
-// One host setting: title + what it means, switch on the right.
-function SettingRow({ checked, onChange, title, description, ariaLabel }) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      aria-label={ariaLabel}
-      className={cx('room-setting', checked && 'room-setting--on')}
-      onClick={() => onChange(!checked)}
-    >
-      <span className="room-setting__text">
-        <span className="room-setting__title">{title}</span>
-        <span className="room-setting__description">{description}</span>
-      </span>
-      <span className="auto-score__track room-setting__track" aria-hidden="true">
-        <span className="auto-score__thumb" />
-      </span>
-    </button>
-  )
 }
 
 // QR code + room details + host settings. Rendered once in the layout;
